@@ -1,0 +1,122 @@
+$color-bg: #141a2e;
+$color-input-bg: #1e263f;
+$color-border: #252d47;
+$color-text-main: #ffffff;
+$color-text-dim: #8c90a1;
+$color-accent: #3772ff;
+$color-accent-hover: #4d82ff;
+
+.wrapper {
+  background: $color-bg;
+  padding: 24px;
+  border-radius: 16px;
+  color: $color-text-main;
+  border: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 450px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    0 0 15px rgba(55, 114, 255, 0.05);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.inputRow {
+  display: flex;
+  gap: 12px;
+
+  .field {
+    flex: 1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 11px;
+    font-weight: 700;
+    color: $color-text-dim;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select,
+.input {
+  width: 100%;
+  background: $color-input-bg;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  padding: 12px;
+  color: $color-text-main;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+
+  &:focus {
+    border-color: $color-accent;
+    background: #313c5c;
+  }
+}
+
+.unit {
+  position: absolute;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  color: $color-text-dim;
+}
+
+.button {
+  background: $color-accent;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  &:hover:not(:disabled) {
+    background: $color-accent-hover;
+    box-shadow: 0 4px 12px rgba($color-accent, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .inputRow {
+    display: grid;
+    row-gap: 20px;
+  }
+}

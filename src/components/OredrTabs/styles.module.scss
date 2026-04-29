@@ -1,0 +1,261 @@
+$color-bg: #141a2e;
+$color-row-border: #252d47;
+$color-text-main: #ffffff;
+$color-text-dim: #8c90a1;
+$color-accent: #3772ff;
+$color-green: #37b469;
+$color-red: #ea3943;
+$color-header: #9194a2;
+$color-text-symbol: #8c90a1;
+
+.container {
+  width: 100%;
+  max-width: 1124px;
+  margin: 0 auto;
+  background: $color-bg;
+  border-radius: 12px;
+  padding: 16px;
+  color: $color-text-main;
+  display: grid;
+  row-gap: 30px;
+}
+
+.tabsHeader {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid $color-row-border;
+  margin-bottom: 15px;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  color: $color-text-dim;
+  padding: 10px 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+  text-transform: uppercase;
+
+  &:hover {
+    color: $color-text-main;
+  }
+
+  &.active {
+    color: $color-text-main;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: $color-accent;
+    }
+  }
+}
+
+.orderList {
+  .table {
+    tbody {
+      tr {
+        transition: 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #313a4c;
+        }
+      }
+    }
+  }
+}
+
+.orderHistory {
+  th:last-child,
+  td:last-child {
+    text-align: right;
+  }
+}
+
+.table {
+  width: 100%;
+  border: 1px solid #252d47;
+  border-collapse: collapse;
+
+  th {
+    padding: 10px;
+    color: $color-text-dim;
+    font-size: 14px;
+    border-bottom: 1px solid $color-row-border;
+
+    &:first-child {
+      text-align: left;
+    }
+
+    &:last-child {
+      span {
+        font-size: 9px;
+        margin: 0 1px 0 2px;
+        display: inline-block;
+      }
+    }
+  }
+
+  td {
+    padding: 12px 10px;
+    font-size: 16px;
+    font-weight: 700;
+    border-bottom: 1px solid $color-row-border;
+    text-align: center;
+  }
+
+  .coinName {
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .tdAsset {
+    width: 80%;
+
+    > div {
+      display: flex;
+      align-items: center;
+      text-align: left;
+    }
+  }
+
+  .cancelBtnTd {
+    text-align: right;
+  }
+
+  .row:last-child td {
+    border-bottom: none;
+  }
+}
+
+.iconPlaceholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: $color-row-border;
+  color: $color-text-symbol;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin-right: 12px;
+}
+
+.coinInfo {
+  .name {
+    color: $color-text-main;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .symbol {
+    color: $color-text-symbol;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: initial;
+  }
+}
+
+.priceBold {
+  font-weight: 700;
+}
+
+.green {
+  color: $color-green;
+  font-weight: 700;
+}
+
+.red {
+  color: $color-red;
+  font-weight: 700;
+}
+
+.cancelBtn {
+  background: rgba($color-red, 0.1);
+  border: 1px solid $color-red;
+  color: $color-red;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s ease;
+
+  &:hover {
+    background: $color-red;
+    color: white;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  background-color: $color-bg;
+}
+
+.pageBtn {
+  background: none;
+  border: 1px solid $color-row-border;
+  border-radius: 4px;
+  font-size: 18px;
+  color: $color-text-main;
+  cursor: pointer;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+
+  &:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background-color: $color-row-border;
+  }
+}
+
+.pageText {
+  color: $color-header;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.loader {
+  text-align: center;
+  padding: 40px;
+  color: #8c90a1;
+  background-color: $color-bg;
+  border-radius: 12px;
+}
+
+.empty {
+  text-align: center;
+  color: $color-text-dim;
+  padding: 30px;
+}
+
+@media (max-width: 480px) {
+  .table {
+    td {
+      padding: 7px 10px;
+      font-size: 14px;
+    }
+  }
+  .coinInfo {
+    font-size: 14px;
+  }
+}
